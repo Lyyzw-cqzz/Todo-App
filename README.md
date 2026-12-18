@@ -1,4 +1,5 @@
 # To-Do List App
+Demo video: https://www.loom.com/share/31331c181faf4f3f8e61e8d9cdb20ca6
 
 A simple to-do list app built with Flutter for my mobile development assignment. You can add tasks, tick them off, open one to read the details, edit it, and swipe it away if you change your mind (with an Undo button in case you swiped by accident).
 
