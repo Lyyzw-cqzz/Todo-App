@@ -12,9 +12,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const HomeScreen(),
         routes: [
           GoRoute(
-            path: 'todos/:id',
+            path: 'todo/new',
+            builder: (context, state) => const TodoDetailScreen(),
+          ),
+          GoRoute(
+            path: 'todo/:id',
             builder: (context, state) =>
-                TodoDetailScreen(id: state.pathParameters['id']!),
+                TodoDetailScreen(id: state.pathParameters['id']),
           ),
         ],
       ),

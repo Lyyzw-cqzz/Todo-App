@@ -4,23 +4,27 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:todo_app/main.dart';
 
 void main() {
-  testWidgets('requires a title and lists newest first', (tester) async {
+  testWidgets('empty state, disabled save and newest first', (tester) async {
     await tester.pumpWidget(const ProviderScope(child: TodoApp()));
+
+    expect(find.text('Add your first todo'), findsOneWidget);
 
     Future<void> add(String title) async {
       await tester.tap(find.byType(FloatingActionButton));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Save'));
+      final save = find.widgetWithText(FilledButton, 'Save');
+      expect(tester.widget<FilledButton>(save).onPressed, isNull);
+      await tester.enterText(find.byType(TextField).first, title);
       await tester.pump();
-      expect(find.text('Title is required'), findsOneWidget);
-      await tester.enterText(find.byType(TextFormField).first, title);
-      await tester.tap(find.text('Save'));
+      expect(tester.widget<FilledButton>(save).onPressed, isNotNull);
+      await tester.tap(save);
       await tester.pumpAndSettle();
     }
 
     await add('First');
     await add('Second');
 
+    expect(find.text('Add your first todo'), findsNothing);
     expect(
       tester.getTopLeft(find.text('Second')).dy,
       lessThan(tester.getTopLeft(find.text('First')).dy),

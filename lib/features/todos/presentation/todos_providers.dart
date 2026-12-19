@@ -33,19 +33,25 @@ class TodosNotifier extends Notifier<List<Todo>> {
   @override
   List<Todo> build() => ref.watch(todoRepoProvider).load();
 
-  void add(String title, String description) {
+  void add(String title, String note, DateTime? dueDate) {
     final todo = Todo(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       title: title,
-      description: description,
+      note: note,
+      dueDate: dueDate,
     );
     _set([todo, ...state]);
   }
 
-  void edit(String id, String title, String description) => _set([
+  void edit(String id, String title, String note, DateTime? dueDate) => _set([
         for (final t in state)
           t.id == id
-              ? t.copyWith(title: title, description: description)
+              ? t.copyWith(
+                  title: title,
+                  note: note,
+                  dueDate: dueDate,
+                  clearDueDate: dueDate == null,
+                )
               : t,
       ]);
 

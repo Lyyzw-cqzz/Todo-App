@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../app/theme_provider.dart';
 import 'todos_providers.dart';
-import 'widgets/todo_form_sheet.dart';
 import 'widgets/todo_tile.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -114,9 +114,16 @@ class HomeScreen extends ConsumerWidget {
                   Icon(Icons.local_florist, size: 72, color: scheme.onSurface),
                   const SizedBox(height: 12),
                   Text(
-                    'Nothing here yet',
+                    todos.isEmpty ? 'No todos yet' : 'Nothing here',
                     style: TextStyle(fontSize: 18, color: scheme.onSurface),
                   ),
+                  if (todos.isEmpty) ...[
+                    const SizedBox(height: 16),
+                    FilledButton(
+                      onPressed: () => context.push('/todo/new'),
+                      child: const Text('Add your first todo'),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -141,7 +148,7 @@ class HomeScreen extends ConsumerWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => TodoFormSheet.show(context),
+        onPressed: () => context.push('/todo/new'),
         icon: const Icon(Icons.add),
         label: const Text('Add task'),
       ),
